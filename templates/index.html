@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndiaFresh AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <section class="hero">
+            <div class="badge">AI • COMPUTER VISION</div>
+            <h1>IndiaFresh <span>AI</span></h1>
+            <p>Indian Fruit & Vegetable Object Detection</p>
+        </section>
+
+        <section class="card">
+            <div id="dropZone" class="drop-zone">
+                <div class="upload-icon">+</div>
+                <h2>Upload an Image</h2>
+                <p>Choose a fruit or vegetable image to detect</p>
+
+                <input id="imageInput"
+                       type="file"
+                       accept="image/png,image/jpeg,image/webp"
+                       hidden>
+
+                <button id="uploadButton" class="primary">
+                    Upload Image
+                </button>
+
+                <div id="fileName" class="file-name"></div>
+            </div>
+
+            <div id="previewSection" class="preview-section hidden">
+                <img id="previewImage" alt="Selected image">
+
+                <button id="detectButton" class="detect">
+                    Detect Object
+                </button>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <span>Running your CNN...</span>
+            </div>
+
+            <div id="resultSection" class="result-section hidden">
+                <div class="result-title">
+                    <h2>Detection Result</h2>
+                    <span id="objectCount"></span>
+                </div>
+
+                <img id="resultImage" class="result-image"
+                     alt="Detection result">
+
+                <div id="detections" class="detections"></div>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+        </section>
+
+        <footer>
+            <p>Custom CNN • PyTorch • Trained from Scratch</p>
+        </footer>
+    </main>
+
+    <script>
+        const imageInput = document.getElementById("imageInput");
+        const uploadButton = document.getElementById("uploadButton");
+        const fileName = document.getElementById("fileName");
+        const previewSection = document.getElementById("previewSection");
+        const previewImage = document.getElementById("previewImage");
+        const detectButton = document.getElementById("detectButton");
+        const loading = document.getElementById("loading");
+        const resultSection = document.getElementById("resultSection");
+        const resultImage = document.getElementById("resultImage");
+        const detections = document.getElementById("detections");
+        const objectCount = document.getElementById("objectCount");
+        const errorBox = document.getElementById("error");
+
+        let selectedFile = null;
+
+        uploadButton.addEventListener("click", () => imageInput.click());
+
+        imageInput.addEventListener("change", () => {
+            const file = imageInput.files[0];
+            if (!file) return;
+
+            selectedFile = file;
+            fileName.textContent = file.name;
+
+            previewImage.src = URL.createObjectURL(file);
+            previewSection.classList.remove("hidden");
+
+            resultSection.classList.add("hidden");
+            errorBox.classList.add("hidden");
+        });
+
+        detectButton.addEventListener("click", async () => {
+            if (!selectedFile) return;
+
+            const formData = new FormData();
+            formData.append("image", selectedFile);
+
+            loading.classList.remove("hidden");
+            detectButton.disabled = true;
+            resultSection.classList.add("hidden");
+            errorBox.classList.add("hidden");
+
+            try {
+                const response = await fetch("/predict", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.error || "Prediction failed.");
+                }
+
+                resultImage.src = data.result_image + "?t=" + Date.now();
+                objectCount.textContent =
+                    `${data.count} object${data.count === 1 ? "" : "s"}`;
+
+                detections.innerHTML = "";
+
+                if (data.detections.length === 0) {
+                    detections.innerHTML = `
+                        <div class="no-result">
+                            No object detected above the confidence threshold.
+                        </div>`;
+                } else {
+                    data.detections.forEach((det, index) => {
+                        const item = document.createElement("div");
+                        item.className = "detection-item";
+                        item.innerHTML = `
+                            <div>
+                                <span class="number">${index + 1}</span>
+                                <strong>${det.name.replace("_", " ")}</strong>
+                            </div>
+                            <span class="confidence">
+                                ${det.confidence.toFixed(2)}%
+                            </span>
+                        `;
+                        detections.appendChild(item);
+                    });
+                }
+
+                resultSection.classList.remove("hidden");
+
+            } catch (err) {
+                errorBox.textContent = err.message;
+                errorBox.classList.remove("hidden");
+            } finally {
+                loading.classList.add("hidden");
+                detectButton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

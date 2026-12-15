@@ -1,0 +1,261 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #eaf3ed;
+    background: #07110c;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 0%, rgba(37, 164, 92, .18), transparent 35%),
+        radial-gradient(circle at 90% 20%, rgba(71, 214, 126, .12), transparent 30%),
+        #07110c;
+}
+
+.container {
+    width: min(960px, 92%);
+    margin: 0 auto;
+    padding: 55px 0 30px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 7px 13px;
+    border: 1px solid rgba(105, 238, 151, .35);
+    border-radius: 999px;
+    color: #8ff0b1;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: clamp(40px, 7vw, 68px);
+    margin: 15px 0 5px;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    color: #62e995;
+}
+
+.hero p {
+    color: #9caf9f;
+    font-size: 17px;
+}
+
+.card {
+    background: rgba(13, 27, 19, .86);
+    border: 1px solid rgba(124, 220, 153, .13);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 25px 80px rgba(0,0,0,.3);
+}
+
+.drop-zone {
+    text-align: center;
+    border: 1px dashed rgba(118, 235, 153, .35);
+    border-radius: 20px;
+    padding: 50px 25px;
+    background: rgba(35, 89, 54, .08);
+}
+
+.upload-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 16px;
+    background: rgba(83, 225, 131, .13);
+    color: #6bea99;
+    font-size: 35px;
+}
+
+.drop-zone h2 {
+    margin: 0;
+}
+
+.drop-zone p {
+    color: #8fa193;
+    margin: 8px 0 22px;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.primary,
+.detect {
+    padding: 13px 25px;
+    border-radius: 12px;
+    background: #61e993;
+    color: #06110a;
+}
+
+.primary:hover,
+.detect:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+.detect {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px;
+}
+
+.detect:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.file-name {
+    margin-top: 14px;
+    color: #77dc98;
+    font-size: 13px;
+}
+
+.preview-section {
+    margin-top: 25px;
+}
+
+.preview-section img,
+.result-image {
+    display: block;
+    width: 100%;
+    max-height: 600px;
+    object-fit: contain;
+    border-radius: 16px;
+    background: #020604;
+}
+
+.result-section {
+    margin-top: 35px;
+}
+
+.result-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.result-title h2 {
+    margin: 0;
+}
+
+#objectCount {
+    color: #7fe9a1;
+    font-size: 14px;
+}
+
+.detections {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.detection-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 17px;
+    border-radius: 13px;
+    background: rgba(78, 205, 116, .07);
+    border: 1px solid rgba(109, 225, 142, .1);
+}
+
+.number {
+    display: inline-grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: rgba(96, 231, 143, .15);
+    color: #76eca0;
+    font-size: 12px;
+}
+
+.confidence {
+    color: #78eca0;
+    font-weight: 800;
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+    color: #8ee8a9;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(119, 235, 151, .2);
+    border-top-color: #73e99b;
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.error,
+.no-result {
+    padding: 14px;
+    margin-top: 15px;
+    border-radius: 12px;
+    background: rgba(230, 77, 77, .09);
+    color: #ff9d9d;
+}
+
+.no-result {
+    background: rgba(225, 180, 69, .08);
+    color: #e9c86c;
+}
+
+footer {
+    text-align: center;
+    color: #65766a;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding-top: 30px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .drop-zone {
+        padding: 35px 15px;
+    }
+}
